@@ -1,0 +1,49 @@
+
+.booking-card {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+  transition: transform 0.2s ease-in-out;
+}
+
+.booking-card:hover {
+  transform: translateY(-5px);
+}
+
+.booking-card img {
+  height: 200px;
+  object-fit: cover;
+}
+
+.booking-body {
+  padding: 20px;
+  background: #f8f9fa; 
+}
+
+.booking-title {
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #222;
+  margin-bottom: 5px;
+}
+
+.booking-price {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #28a745; 
+  margin-bottom: 15px;
+}
+
+.booking-info {
+  font-size: 0.95rem;
+  color: #555;
+  margin-bottom: 15px;
+  line-height: 1.6;
+}
+
+.booking-stay {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #007bff; 
+}

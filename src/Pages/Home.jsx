@@ -1,29 +1,50 @@
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { Form, Row, Col, Button, Container,  Card } from "react-bootstrap";
+import { Form, Row, Col, Button, Container, Card } from "react-bootstrap";
+import { ToastContainer, toast } from "react-toastify";
+import "react-toastify/dist/ReactToastify.css";
 import packages from "../data/packageData";
 
 function Home() {
   const navigate = useNavigate();
   const navigate2 = useNavigate();
 
+  const [checkIn, setCheckIn] = useState("");
+  const [checkOut, setCheckOut] = useState("");
+  const [guests, setGuests] = useState("");
+
   const handleSearch = (e) => {
     e.preventDefault();
-    navigate("/rooms"); 
-  };
 
+    if (!checkIn || !checkOut) {
+      toast.error("Please select both Check-In and Check-Out dates!");
+      return;
+    }
+
+    if (new Date(checkOut) <= new Date(checkIn)) {
+      toast.warning("Check-Out date must be after Check-In date!");
+      return;
+    }
+
+    if (!guests || guests <= 0) {
+      toast.error("Please enter the number of guests!");
+      return;
+    }
+
+    toast.success("Checking room availability...");
+    setTimeout(() => navigate("/rooms"), 1200);
+  };
 
   const handlePackages = (e) => {
     e.preventDefault();
-    navigate2("/"); 
-  }
-
-
+    navigate2("/");
+  };
 
   return (
     <>
       <section className="position-relative" style={{ height: "100vh" }}>
         <img
-          src="/home/photo-1494256997604-768d1f608cac (1).avif" 
+          src="/home/photo-1494256997604-768d1f608cac (1).avif"
           alt="Hotel"
           className="img-fluid object-fit-cover w-100 h-100 position-absolute"
         />
@@ -31,26 +52,37 @@ function Home() {
         <div className="container position-absolute top-50 start-50 translate-middle text-center text-white">
           <div className="mb-5">
             <h1 className="fw-bold">Welcome to Mountain Haven Hotel</h1>
-            
           </div>
 
+          {/* ✅ FORM START */}
           <Form
             onSubmit={handleSearch}
             className="p-4 rounded shadow-lg bg-dark bg-opacity-50 d-inline-block"
-          >    <p class="lead text-center">Check Rooms Availability</p>
+          >
+            <p className="lead text-center">Check Rooms Availability</p>
 
             <Row className="g-3 align-items-center">
               <Col md={4}>
-              
                 <Form.Group controlId="checkIn">
-                  <Form.Control type="date" required size="lg" />
+                  <Form.Control
+                    type="date"
+                    value={checkIn}
+                    onChange={(e) => setCheckIn(e.target.value)}
+                    
+                    size="lg"
+                  />
                   <p className="fw-semibold">Check In</p>
                 </Form.Group>
               </Col>
 
               <Col md={4}>
                 <Form.Group controlId="checkOut">
-                  <Form.Control type="date" required size="lg" />
+                  <Form.Control
+                    type="date"
+                    value={checkOut}
+                    onChange={(e) => setCheckOut(e.target.value)}
+                    size="lg"
+                  />
                   <p className="fw-semibold">Check Out</p>
                 </Form.Group>
               </Col>
@@ -58,9 +90,14 @@ function Home() {
               <Col md={4}>
                 <Form.Group controlId="guests">
                   <Form.Control
-                    type="number" placeholder="Guests" required size="lg"  />
+                    type="number"
+                    placeholder="Guests"
+                    value={guests}
+                    onChange={(e) => setGuests(e.target.value)}
+                    size="lg"
+                  />
+                  <p className="fw-semibold">Guests</p>
                 </Form.Group>
-                <p className="fw-semibold">Guests</p>
               </Col>
 
               <Col xs={12} className="text-center">
@@ -77,6 +114,8 @@ function Home() {
           </Form>
         </div>
       </section>
+
+      <ToastContainer position="top-center" autoClose={2000}  />
 
       <section className="container py-5 text-center">
         <h1 className="text-danger">ABOUT US</h1>
@@ -184,77 +223,7 @@ function Home() {
           <h1 className="fw-bold text-danger">PACKAGES</h1>
           <p className="text-start mt-4">Explore our exclusive packages designed to enhance your stay and provide exceptional value. Whether you're here for business or leisure, we have the perfect package for you.</p>
 
-        {/* <Row className="g-4">
-        <Col md={4}>
-          <Card className="h-100 shadow-sm">
-            <Card.Img
-              variant="top"
-              src="/home/luxury-travel-romantic-beach-getaway-holidays-for-honeymoon-couple-tropical-vacation-in-luxurious-hotel-resort-private-pool-villa-sea-view-photo (1).jpg" // replace with your image
-              alt="Romantic Getaway"
-              style={{ height: "250px", objectFit: "cover" }}
-            />
-            <Card.Body className="d-flex flex-column">
-              <Card.Title>Romantic Getaway Package</Card.Title>
-              <Card.Text>
-                2-night stay in a deluxe room with a scenic view. Candlelight
-                dinner for two with a complimentary bottle of wine. In-room
-                breakfast service.
-              </Card.Text>
-              <h5 className="fw-bold mt-4">$499</h5>
-              <Button variant="dark" className="mt-2">
-                Book
-              </Button>
-            </Card.Body>
-          </Card>
-        </Col>
 
-        <Col md={4}>
-          <Card className="h-100 shadow-sm">
-            <Card.Img
-              variant="top"
-              src="/home/FamilyFunPackage_13112024 (1).jpg"
-              alt="Family Fun"
-              style={{ height: "250px", objectFit: "cover" }}
-            />
-            <Card.Body className="d-flex flex-column">
-              <Card.Title>Family Fun Package</Card.Title>
-              <Card.Text>
-                3-night stay in a family suite. Complimentary breakfast for the
-                whole family. Kids stay and eat free. Access to pool, kids’ play
-                area, and entertainment zone.
-                
-              </Card.Text>
-              <h5 className="fw-bold">$399</h5>
-              <Button variant="dark" className="mt-2">
-                Book
-              </Button>
-            </Card.Body>
-          </Card>
-        </Col>
-
-        <Col md={4}>
-          <Card className="h-100 shadow-sm">
-            <Card.Img
-              variant="top"
-              src="/home/1572180317_BusinessTravel6 (1).jpg" 
-              alt="Business Traveler"
-              style={{ height: "250px", objectFit: "cover" }}
-            />
-            <Card.Body className="d-flex flex-column">
-              <Card.Title>Business Traveler Package</Card.Title>
-              <Card.Text>
-                1-night stay in an executive room. Free high-speed Wi-Fi & access
-                to business center. Early check-in and late checkout. Daily
-                breakfast and one dinner included.
-              </Card.Text>
-              <h5 className="fw-bold">$299</h5>
-              <Button variant="dark" className="mt-2">
-                Book
-              </Button>
-            </Card.Body>
-          </Card>
-        </Col>
-      </Row> */}
         <Row className="g-4">
           {packages.map((pkg) => (
             <Col md={4} key={pkg.id}>

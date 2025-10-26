@@ -9,7 +9,7 @@ function Login() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("Login Successful 🚀");
+    alert("Login Successful!");
     navigate("/");
   };
 

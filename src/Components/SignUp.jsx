@@ -10,7 +10,7 @@ function Signup() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    alert("Sign Up Submitted 🚀");
+    alert("Sign Up Submitted Successfully!");
     navigate("/");
   };
 

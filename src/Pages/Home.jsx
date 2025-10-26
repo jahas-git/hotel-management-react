@@ -143,7 +143,7 @@ function Home() {
               </p>
             </Col> */}
             <Col md={12} className="mb-4">
-              <img src="/home/image.png" alt="Paradise" className="img-fluid" style={{height: "600px",  objectFit: "cover" ,width:"100%"}}  />
+              <img src="/home/pexels-pixabay-261102.jpg" alt="Paradise" className="img-fluid" style={{height: "600px",  objectFit: "cover" ,width:"100%"}}  />
             </Col>
           </Row>
         </div>

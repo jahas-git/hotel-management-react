@@ -11,12 +11,14 @@ function Rooms() {
     navigate("/booking", { state: { room } });
   };
 
+  const filterRooms=roomsData.sort(()=> 0.5 - Math.random()).slice(0,6);
+
   return (
     <Container className="mt-4">
       <h2 className="mb-4 text-center">Available Rooms For Booking</h2>
       <hr />
       <Row className="justify-content-center">
-        {roomsData.map((room, index) => (
+        {filterRooms.map((room, index) => (
           <Col key={index} md={4} sm={6} className="mb-4 d-flex justify-content-center">
             <Card 
               className="shadow-sm text-center"
